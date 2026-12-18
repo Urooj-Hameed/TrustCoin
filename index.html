@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrustCoin - Transparent Charity on Blockchain</title>
+<style>
+:root{--navy:#1f3864;--teal:#0f8b8d;--bg:#f3f6fb;--card:#fff;--line:#dbe3ef;--ok:#1b9e5a;--bad:#d64045;--mut:#6b7a90}
+*{box-sizing:border-box}body{margin:0;font-family:Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:#1c2733}
+header{background:linear-gradient(120deg,var(--navy),#27567f);color:#fff;padding:18px 28px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+header h1{margin:0;font-size:28px;letter-spacing:.5px}header p{margin:2px 0 0;opacity:.85;font-size:14px}
+.btns button{margin-left:8px}
+.brand{display:flex;align-items:center;gap:16px}.logo{background:#fff;border-radius:12px;padding:6px 12px;display:flex;align-items:center}.logo img{height:58px;display:block}
+.who{font-size:13px;line-height:1.5;opacity:.95}.who b{display:block;font-size:15px}.who span{display:block}
+.quick{border:2px solid var(--teal);background:#f1fbfb}.quick h2{color:var(--teal)}
+main{padding:20px 28px;max-width:1500px;margin:auto}
+#status{padding:14px 18px;border-radius:10px;font-weight:600;font-size:17px;margin-bottom:16px;border:2px solid}
+#status.ok{background:#e7f7ee;color:var(--ok);border-color:var(--ok)}#status.bad{background:#fdeaeb;color:var(--bad);border-color:var(--bad)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.stat{background:var(--card);border-radius:10px;padding:12px 16px;border:1px solid var(--line)}.stat b{display:block;font-size:26px;color:var(--navy)}.stat span{color:var(--mut);font-size:13px}
+.grid{display:grid;grid-template-columns:360px 1fr;gap:16px}@media(max-width:1000px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
+.card h2{margin:0 0 10px;font-size:16px;color:var(--navy)}
+label{display:block;font-size:12px;color:var(--mut);margin:8px 0 3px}
+input,select{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-size:14px;background:#fff}
+button{background:var(--teal);color:#fff;border:0;border-radius:8px;padding:9px 14px;font-size:14px;cursor:pointer;font-weight:600}
+button:hover{filter:brightness(1.1)}button:disabled{opacity:.5;cursor:wait}
+button.alt{background:#fff;color:var(--navy);border:1px solid #ffffff55;background:#ffffff22;color:#fff}
+button.full{width:100%;margin-top:10px}button.red{background:var(--bad)}button.navy{background:var(--navy)}
+table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;color:var(--mut);font-weight:600;font-size:12px;padding:6px 8px;border-bottom:2px solid var(--line)}
+td{padding:7px 8px;border-bottom:1px solid var(--line)}.num{text-align:right;font-variant-numeric:tabular-nums}
+.badge{font-size:11px;padding:2px 8px;border-radius:20px;font-weight:700;text-transform:uppercase}
+.donor{background:#e3f0ff;color:#1c5ebd}.charity{background:#e6f6f0;color:#127a55}.beneficiary{background:#fff2dd;color:#a86500}.pend{background:#eee;color:#666}
+.chain{display:flex;gap:0;overflow-x:auto;padding:6px 2px 12px}
+.blk{min-width:190px;background:#f8fafd;border:2px solid var(--ok);border-radius:10px;padding:10px;font-size:12px;position:relative;margin-right:26px}
+.blk:not(:last-child)::after{content:"\2192";position:absolute;right:-24px;top:42%;font-size:20px;color:var(--mut)}
+.blk.bad{border-color:var(--bad);background:#fff1f1}.blk h3{margin:0 0 6px;font-size:14px;color:var(--navy)}.blk.bad h3{color:var(--bad)}
+.blk code{display:block;font-size:11px;color:#445;word-break:break-all}.blk small{color:var(--mut)}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);padding:12px 20px;border-radius:10px;color:#fff;font-weight:600;display:none;z-index:9}
+.mut{color:var(--mut);font-size:13px}.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.chk{display:flex;gap:8px;align-items:center;font-size:13px;margin-top:10px}.chk input{width:auto}
+.trace{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:700px){.trace{grid-template-columns:1fr}}
+
+.fn{font:700 18px "Segoe UI",Arial,sans-serif;fill:#1c2733}.fa{font:500 15px "Segoe UI",Arial,sans-serif;fill:#6b7a90}.fh{font:800 14px "Segoe UI",Arial,sans-serif;letter-spacing:3px;fill:#1f3864}.fo{font:700 15px "Segoe UI",Arial,sans-serif;fill:#9a6a00}
+.sum{font-size:16px;line-height:1.5;color:#1c2733;background:#f1f6ff;border-left:5px solid var(--navy);padding:10px 14px;border-radius:8px;margin-bottom:10px}
+.rm{padding:12px 0;border-bottom:1px solid var(--line)}.rm:last-child{border:0}.rmh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}.rmh strong{color:#9a6a00;font-size:18px}.rmh span{color:var(--mut);font-size:13px}
+.bar{height:16px;background:#e8eef7;border-radius:8px;overflow:hidden;display:flex;margin:8px 0 4px}.bar i{display:block;height:100%}.bar .g{background:#0f8b8d}.bar .h{background:#ffb938}
+.rm small{color:var(--mut);font-size:13px}
+</style></head><body>
+  <header>
+   <div><h1>TrustCoin</h1><p>Every donation is signed, recorded on a blockchain, and traceable by anyone.</p></div></div>
+<center><div class="brand"><div class="logo"><img src="/logo.png" alt="KFUEIT"></div></center>
+ 
+
+<div class="btns"><button class="alt" onclick="act('demo',{},'Demo data loaded')">Load demo data</button><button class="alt" onclick="if(confirm('Delete everything?'))act('reset',{},'Reset done')">Reset</button></div></header>
+<main>
+<div id="status"></div>
+<div class="stats" id="stats"></div>
+<div class="card"><h2>Money flow at a glance: donors &rarr; charities &rarr; beneficiaries</h2><div class="sum" id="flowsum"></div><div id="flow"></div><p class="mut" style="margin:6px 0 0">Thicker band = more money. Blue = donations, green = aid given, amber = still held by the charity.</p></div>
+<div class="card"><h2>Remaining donations: how much is left, and in which account?</h2><div id="remain"></div></div>
+<div class="grid">
+<div>
+ <div class="card quick"><h2>Quick Donate - try it now!</h2><p class="mut">Type your name, pick a charity and amount. We create your wallet, sign the donation and add it to the blockchain.</p>
+  <label>Your name</label><input id="qn" placeholder="e.g. Visitor name"><label>Charity</label><select id="qc"></select>
+  <div class="row2"><div><label>Amount (TC)</label><input id="qa" type="number" min="1" value="500"></div><div><label>Purpose</label><input id="qp" value="Zakat"></div></div>
+  <button class="full" id="qb" onclick="quick()">Donate &amp; record on blockchain</button></div>
+ <div class="card"><h2>1. Create wallet</h2><label>Name</label><input id="wn" placeholder="e.g. Ali Khan"><label>Role</label>
+  <select id="wr"><option value="donor">Donor</option><option value="charity">Charity / Organization</option><option value="beneficiary">Beneficiary</option></select>
+  <button class="full" onclick="act('wallet',{name:$('#wn').value,role:$('#wr').value},'Wallet created').then(()=>$('#wn').value='')">Create wallet</button></div>
+ <div class="card"><h2>2. Add funds to a donor</h2><label>Donor</label><select id="fd"></select><label>Amount (TC)</label><input id="fa" type="number" min="1" value="1000">
+  <button class="full" onclick="act('fund',{to:$('#fd').value,amount:$('#fa').value},'Funds queued - mine a block to confirm')">Add funds</button></div>
+ <div class="card"><h2>3. Donate</h2><label>From (donor)</label><select id="dd"></select><label>To (charity)</label><select id="dc"></select>
+  <div class="row2"><div><label>Amount (TC)</label><input id="da" type="number" min="1" value="500"></div><div><label>Purpose</label><input id="dn" value="Zakat"></div></div>
+  <button class="full" onclick="act('donate',{from:$('#dd').value,to:$('#dc').value,amount:$('#da').value,note:$('#dn').value},'Donation signed and queued')">Sign &amp; send donation</button></div>
+ <div class="card"><h2>4. Charity gives aid</h2><label>From (charity)</label><select id="sc"></select><label>To (beneficiary)</label><select id="sb"></select>
+  <div class="row2"><div><label>Amount (TC)</label><input id="sa" type="number" min="1" value="300"></div><div><label>Purpose</label><input id="sn" value="Aid"></div></div>
+  <button class="full" onclick="act('disburse',{from:$('#sc').value,to:$('#sb').value,amount:$('#sa').value,note:$('#sn').value},'Aid signed and queued')">Sign &amp; send aid</button></div>
+ <div class="card"><h2>5. Mine block</h2><p class="mut" id="pendinfo"></p><button class="full navy" id="mb" onclick="mine()">Mine pending transactions</button></div>
+ <div class="card"><h2>Tamper demo</h2><p class="mut">Pretend to be a corrupt person editing a past record.</p>
+  <label>Block</label><select id="tb" onchange="fillTx()"></select><label>Transaction</label><select id="tt"></select><label>Change amount to</label><input id="ta" type="number" value="9999">
+  <div class="chk"><input type="checkbox" id="th"><span>Attacker also recalculates the block hash</span></div>
+  <button class="full red" onclick="act('tamper',{block:$('#tb').value,tx:$('#tt').value,amount:$('#ta').value,rehash:$('#th').checked},'Record changed!')">Tamper with record</button>
+  <button class="full navy" onclick="act('restore',{},'Original data restored')">Restore original</button></div>
+</div>
+<div>
+ <div class="card"><h2>Blockchain (<span id="nb"></span> blocks)</h2><div class="chain" id="chain"></div></div>
+ <div class="card"><h2>Wallets</h2><table><thead><tr><th>Name</th><th>Role</th><th class="num">Balance (TC)</th><th>Address (public key)</th></tr></thead><tbody id="wallets"></tbody></table></div>
+ <div class="card"><h2>Trace a charity: where did the money go?</h2><select id="tr" onchange="render()" style="max-width:320px"></select><div class="trace" id="trace" style="margin-top:12px"></div></div>
+ <div class="card"><h2>Public ledger</h2><table><thead><tr><th>Block</th><th>Time</th><th>From</th><th>To</th><th class="num">Amount</th><th>Purpose</th></tr></thead><tbody id="ledger"></tbody></table></div>
+</div></div></main>
+<div class="toast" id="toast"></div>
+<script>
+function escF(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function trunc(s,n){return s.length>n?s.slice(0,n-1)+'\u2026':s}
+function mergeSmall(map,idx,keep,key,label,names){
+ var tot={};map.forEach(function(v,k){var a=k.split('|')[idx];tot[a]=(tot[a]||0)+v});
+ var ids=Object.keys(tot);if(ids.length<=keep)return map;
+ ids.sort(function(a,b){return tot[b]-tot[a]});var small={};ids.slice(keep-1).forEach(function(a){small[a]=1});
+ names[key]=label+' ('+(ids.length-keep+1)+')';
+ var out=new Map();map.forEach(function(v,k){var p=k.split('|');if(small[p[idx]])p[idx]=key;var kk=p.join('|');out.set(kk,(out.get(kk)||0)+v)});return out}
+function flowModel(W,conf){
+ var by=function(a){return W.find(function(w){return w.address===a})};
+ var role=function(a){return (by(a)||{}).role};var names={};
+ var nm=function(a){return names[a]||(by(a)||{name:a.slice(0,8)}).name};
+ var d2c=new Map(),c2b=new Map(),add=function(m,k,v){m.set(k,(m.get(k)||0)+v)};
+ conf.forEach(function(t){var rs=role(t.sender),rr=role(t.receiver);
+  if(rs==='donor'&&rr==='charity')add(d2c,t.sender+'|'+t.receiver,t.amount);
+  else if(rs==='charity'&&rr==='beneficiary')add(c2b,t.sender+'|'+t.receiver,t.amount)});
+ d2c=mergeSmall(d2c,0,10,'__od','Other donors',names);c2b=mergeSmall(c2b,1,8,'__ob','Other beneficiaries',names);
+ var nodes={},get=function(a,type){return nodes[a]||(nodes[a]={addr:a,name:nm(a),type:type,in:0,out:0})};
+ d2c.forEach(function(v,k){var p=k.split('|');get(p[0],'donor').out+=v;get(p[1],'charity').in+=v});
+ c2b.forEach(function(v,k){var p=k.split('|');get(p[0],'charity').out+=v;get(p[1],'beneficiary').in+=v});
+ var list=function(t){return Object.keys(nodes).map(function(k){return nodes[k]}).filter(function(n){return n.type===t})};
+ var donors=list('donor').map(function(n){n.value=n.out;return n}),
+  charities=list('charity').map(function(n){n.value=Math.max(n.in,n.out);n.held=Math.max(0,n.in-n.out);return n}),
+  benes=list('beneficiary').map(function(n){n.value=n.in;return n});
+ var sum=function(a,f){return a.reduce(function(s,n){return s+f(n)},0)};
+ return{d2c:d2c,c2b:c2b,donors:donors,charities:charities,benes:benes,total:sum(donors,function(n){return n.value}),given:sum(benes,function(n){return n.value}),held:sum(charities,function(n){return n.held})}}
+function flowSVG(m){
+ if(!m.total)return '';
+ var VW=1200,avail=520,minH=24,xs=[300,560,800],nw=20,gaps=[34,90,34],k=avail/m.total,cols=[m.donors,m.charities,m.benes];
+ cols.forEach(function(c){c.forEach(function(n){n.h=Math.max(minH,n.value*k);n.s=n.value?n.h/n.value:0})});
+ var colH=function(c,g){return c.reduce(function(s,n){return s+n.h},0)+g*Math.max(0,c.length-1)};
+ var body=Math.max.apply(null,cols.map(function(c,i){return colH(c,gaps[i])})),H=body+170,pos={};
+ cols.forEach(function(c,i){var y=80+(body-colH(c,gaps[i]))/2;c.forEach(function(n){n.x=xs[i];n.y=y;y+=n.h+gaps[i];n.oc=0;n.ic=0;pos[n.addr]=n})});
+ var rib='';
+ var ribbon=function(s,t,v,col,txt){var hs=v*s.s,ht=v*t.s,x1=s.x+nw,x2=t.x,y1=s.y+s.oc,y2=t.y+t.ic;s.oc+=hs;t.ic+=ht;var xm=(x1+x2)/2;
+  return '<path d="M'+x1+','+y1+' C'+xm+','+y1+' '+xm+','+y2+' '+x2+','+y2+' L'+x2+','+(y2+ht)+' C'+xm+','+(y2+ht)+' '+xm+','+(y1+hs)+' '+x1+','+(y1+hs)+' Z" fill="'+col+'" opacity=".38"><title>'+escF(txt)+'</title></path>'};
+ m.d2c.forEach(function(v,key){var p=key.split('|');rib+=ribbon(pos[p[0]],pos[p[1]],v,'#2457ff',pos[p[0]].name+' \u2192 '+pos[p[1]].name+': '+v+' TC')});
+ m.c2b.forEach(function(v,key){var p=key.split('|');rib+=ribbon(pos[p[0]],pos[p[1]],v,'#1b9e5a',pos[p[0]].name+' \u2192 '+pos[p[1]].name+': '+v+' TC')});
+ var nd='',lb='';
+ m.donors.forEach(function(n){nd+='<rect x="'+n.x+'" y="'+n.y+'" width="'+nw+'" height="'+n.h+'" rx="4" fill="#2457ff"/>';
+  lb+='<text x="'+(n.x-12)+'" y="'+(n.y+n.h/2-2)+'" text-anchor="end" class="fn">'+escF(trunc(n.name,24))+'</text><text x="'+(n.x-12)+'" y="'+(n.y+n.h/2+17)+'" text-anchor="end" class="fa">gave '+n.out+' TC</text>'});
+ m.charities.forEach(function(n){var oh=n.out*n.s,hh=n.h-oh;
+  nd+='<rect x="'+n.x+'" y="'+n.y+'" width="'+nw+'" height="'+oh+'" fill="#0f8b8d"/><rect x="'+n.x+'" y="'+(n.y+oh)+'" width="'+nw+'" height="'+hh+'" fill="#ffb938"/>';
+  lb+='<text x="'+(n.x+nw/2)+'" y="'+(n.y-14)+'" text-anchor="middle" class="fn">'+escF(trunc(n.name,26))+'</text>';
+  if(n.held>0)lb+='<text x="'+(n.x+nw/2)+'" y="'+(n.y+n.h+24)+'" text-anchor="middle" class="fo">Still held: '+n.held+' TC</text>'});
+ m.benes.forEach(function(n){nd+='<rect x="'+n.x+'" y="'+n.y+'" width="'+nw+'" height="'+n.h+'" rx="4" fill="#1b9e5a"/>';
+  lb+='<text x="'+(n.x+nw+12)+'" y="'+(n.y+n.h/2-2)+'" class="fn">'+escF(trunc(n.name,28))+'</text><text x="'+(n.x+nw+12)+'" y="'+(n.y+n.h/2+17)+'" class="fa">received '+n.in+' TC</text>'});
+ var hd=['DONORS','CHARITIES','BENEFICIARIES'].map(function(t,i){return '<text x="'+(xs[i]+nw/2)+'" y="40" text-anchor="middle" class="fh">'+t+'</text>'}).join('');
+ var lg='<g transform="translate(300,'+(H-34)+')"><rect width="22" height="12" fill="#2457ff" opacity=".5"/><text x="30" y="11" class="fa">donation</text><rect x="140" width="22" height="12" fill="#1b9e5a" opacity=".5"/><text x="170" y="11" class="fa">aid given</text><rect x="280" width="22" height="12" fill="#ffb938"/><text x="310" y="11" class="fa">still held by charity</text></g>';
+ return '<svg viewBox="0 0 '+VW+' '+H+'" width="100%" style="height:auto;display:block" role="img" aria-label="Money flow from donors to charities to beneficiaries">'+hd+rib+nd+lb+lg+'</svg>'}
+</script>
+<script>
+const $=s=>document.querySelector(s);let S=null;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function toast(m,bad){const t=$('#toast');t.textContent=m;t.style.background=bad?'#d64045':'#1f3864';t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',2800)}
+async function api(p,body){const r=await fetch('/api/'+p,body===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const d=await r.json();if(!r.ok)throw new Error(d.error||'Error');return d}
+async function act(p,b,msg){try{await api(p,b);toast(msg)}catch(e){toast(e.message,true)}await refresh()}
+async function mine(){const b=$('#mb');b.disabled=true;b.textContent='Mining...';await act('mine',{},'New block mined and added');b.disabled=false;b.textContent='Mine pending transactions'}
+async function quick(){const b=$('#qb');b.disabled=true;b.textContent='Signing and mining...';
+ try{await api('quick',{name:$('#qn').value,charity:$('#qc').value,amount:$('#qa').value,note:$('#qp').value});toast('Thank you! Your donation is now on the blockchain');$('#qn').value=''}catch(e){toast(e.message,true)}
+ b.disabled=false;b.innerHTML='Donate &amp; record on blockchain';await refresh()}
+async function refresh(){S=await api('state');render()}
+const name=a=>a==='SYSTEM'?'Deposit (system)':(S.wallets.find(w=>w.address===a)||{name:a.slice(0,10)+'...'}).name;
+const short=h=>h.slice(0,12)+'...';
+function setOpts(sel,list,fmt){const el=$(sel),old=el.value;el.innerHTML=list.map(x=>`<option value="${esc(x.v)}">${esc(x.t)}</option>`).join('');if(list.some(x=>x.v===old))el.value=old}
+function render(){
+ const W=S.wallets,by=r=>W.filter(w=>w.role===r).map(w=>({v:w.name,t:w.name}));
+ const v=S.validity,st=$('#status');
+ st.className=v.ok?'ok':'bad';
+ st.textContent=v.ok?`\u2705 Blockchain verified - all ${S.blocks.length} blocks are authentic`:`\u274C TAMPERING DETECTED in Block #${v.block}: ${v.reason}`;
+ const conf=S.blocks.flatMap(b=>b.transactions.map(t=>({...t,block:b.index})));
+ const isR=(a,r)=>(W.find(w=>w.address===a)||{}).role===r;
+ const donated=conf.filter(t=>isR(t.sender,'donor')&&isR(t.receiver,'charity')).reduce((s,t)=>s+t.amount,0);
+ const given=conf.filter(t=>isR(t.sender,'charity')&&isR(t.receiver,'beneficiary')).reduce((s,t)=>s+t.amount,0);
+ const held=W.filter(w=>w.role==='charity').reduce((s,w)=>s+w.balance,0);
+ $('#stats').innerHTML=[[donated,'TC donated'],[given,'TC reached beneficiaries'],[held,'TC still held by charities'],[S.blocks.length,'Blocks'],[S.pending.length,'Pending transactions'],[W.length,'Wallets']].map(([a,b])=>`<div class="stat"><b>${a}</b><span>${b}</span></div>`).join('');
+ const fm=flowModel(W,conf),svg=flowSVG(fm);
+ $('#flow').innerHTML=svg||'<span class="mut">No donations yet. Use Quick Donate or Load demo data.</span>';
+ $('#flowsum').innerHTML=svg?`<b>${fm.donors.length}</b> donor(s) gave <b>${fm.total} TC</b>. Charities passed <b>${fm.given} TC</b> on to <b>${fm.benes.length}</b> beneficiary(ies). <b>${fm.held} TC</b> is still held by charities.`:'Waiting for the first donation.';
+ const chs=W.filter(w=>w.role==='charity').map(w=>({w,rec:conf.filter(t=>t.receiver===w.address).reduce((s,t)=>s+t.amount,0),out:conf.filter(t=>t.sender===w.address).reduce((s,t)=>s+t.amount,0)}));
+ $('#remain').innerHTML=chs.length?`<div class="sum"><b>${held} TC</b> is still sitting in charity accounts out of <b>${donated} TC</b> donated.</div>`+chs.map(({w,rec,out})=>{const p=rec?100/rec:0;return `<div class="rm"><div class="rmh"><b>${esc(w.name)}</b><span>Account: <code>${w.address.slice(0,18)}...</code></span><strong>${w.balance} TC left</strong></div><div class="bar"><i class="g" style="width:${out*p}%"></i><i class="h" style="width:${w.balance*p}%"></i></div><small>Received ${rec} TC &middot; given to beneficiaries ${out} TC &middot; still held ${w.balance} TC</small></div>`}).join(''):'<span class="mut">No charity wallet yet.</span>';
+ setOpts('#fd',by('donor'));setOpts('#dd',by('donor'));setOpts('#dc',by('charity'));setOpts('#qc',by('charity'));setOpts('#sc',by('charity'));setOpts('#sb',by('beneficiary'));setOpts('#tr',by('charity'));
+ $('#pendinfo').textContent=S.pending.length?`${S.pending.length} transaction(s) waiting. Mining confirms them in a new block.`:'No pending transactions.';
+ $('#nb').textContent=S.blocks.length;
+ $('#chain').innerHTML=S.blocks.map(b=>{const bad=!v.ok&&b.index>=v.block;return `<div class="blk ${bad?'bad':''}"><h3>${b.index===0?'Genesis':'Block #'+b.index} ${bad?'\u274C':'\u2705'}</h3><small>Hash</small><code>${short(b.hash)}</code><small>Previous</small><code>${b.previous_hash==='0'?'0':short(b.previous_hash)}</code><small>Nonce: ${b.nonce} &middot; Transactions: ${b.transactions.length}</small></div>`}).join('');
+ $('#wallets').innerHTML=W.map(w=>`<tr><td>${esc(w.name)}</td><td><span class="badge ${w.role}">${w.role}</span></td><td class="num">${w.balance}</td><td><code>${w.address.slice(0,22)}...</code></td></tr>`).join('')||'<tr><td colspan="4" class="mut">No wallets yet. Create one or load demo data.</td></tr>';
+ const rows=[...conf.map(t=>({...t,tag:'#'+t.block})),...S.pending.map(t=>({...t,tag:null}))].reverse();
+ $('#ledger').innerHTML=rows.map(t=>`<tr><td>${t.tag||'<span class="badge pend">pending</span>'}</td><td>${new Date(t.timestamp).toLocaleString()}</td><td>${esc(name(t.sender))}</td><td>${esc(name(t.receiver))}</td><td class="num">${t.amount}</td><td>${esc(t.note)}</td></tr>`).join('')||'<tr><td colspan="6" class="mut">No transactions yet.</td></tr>';
+ const c=W.find(w=>w.name===$('#tr').value);
+ if(c){const inn=conf.filter(t=>t.receiver===c.address),out=conf.filter(t=>t.sender===c.address);
+  const li=a=>a.length?a.map(t=>`<tr><td>${esc(name(t.sender===c.address?t.receiver:t.sender))}</td><td class="num">${t.amount}</td><td>${esc(t.note)}</td></tr>`).join(''):'<tr><td class="mut">Nothing yet</td></tr>';
+  $('#trace').innerHTML=`<div><b>Received: ${inn.reduce((s,t)=>s+t.amount,0)} TC</b><table>${li(inn)}</table></div><div><b>Given out: ${out.reduce((s,t)=>s+t.amount,0)} TC &middot; Still held: ${c.balance} TC</b><table>${li(out)}</table></div>`}
+ else $('#trace').innerHTML='<span class="mut">Create a charity wallet to trace its funds.</span>';
+ const withTx=S.blocks.filter(b=>b.index>0&&b.transactions.length);
+ setOpts('#tb',withTx.map(b=>({v:String(b.index),t:'Block #'+b.index})));fillTx();
+}
+function fillTx(){const b=S&&S.blocks[+$('#tb').value];if(!b)return $('#tt').innerHTML='';setOpts('#tt',b.transactions.map((t,i)=>({v:String(i),t:`${name(t.sender)} \u2192 ${name(t.receiver)} (${t.amount} TC)`})))}
+refresh();
+</script></body></html>
